@@ -21,37 +21,46 @@ export function GameRulesDrawer({ rules }: GameRulesDrawerProps) {
   return (
     <Drawer direction="right">
       <DrawerTrigger asChild>
-        <Button className="normal-case tracking-normal" size="sm" variant="outline">
-          <BookOpen aria-hidden="true" />
+        <Button
+          className="interactive-press h-8 gap-1.5 rounded-lg border-border bg-card px-3 font-medium text-xs normal-case tracking-normal hover:bg-muted"
+          size="sm"
+          variant="outline"
+        >
+          <BookOpen
+            className="size-3.5 text-muted-foreground"
+            aria-hidden="true"
+          />
           Rules
         </Button>
       </DrawerTrigger>
-      <DrawerContent className="h-full max-h-dvh">
-        <DrawerHeader className="border-border/60 border-b">
-          <DrawerTitle>8-Ball rules</DrawerTitle>
-          <DrawerDescription>
-            Quick reference while you play this table.
+      <DrawerContent className="h-full max-h-dvh border-border bg-card">
+        <DrawerHeader className="border-border border-b px-5 py-4">
+          <DrawerTitle className="font-heading text-xl font-semibold">
+            8-Ball Rules
+          </DrawerTitle>
+          <DrawerDescription className="text-xs text-muted-foreground">
+            Pass-and-play match rules for the 120 Hz table.
           </DrawerDescription>
         </DrawerHeader>
 
-        <ol className="flex-1 space-y-4 overflow-y-auto px-4 py-5 text-sm leading-6">
+        <ol className="flex-1 divide-y divide-border overflow-y-auto px-5 py-2 text-sm leading-6">
           {rules.map((rule, index) => (
-            <li className="flex gap-3" key={rule}>
-              <span className="font-mono text-primary text-xs tabular-nums">
+            <li className="flex gap-3.5 py-4" key={rule}>
+              <span className="mt-0.5 font-mono font-semibold text-primary text-xs tabular-nums">
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <span className="text-muted-foreground">{rule}</span>
+              <span className="text-foreground/85">{rule}</span>
             </li>
           ))}
         </ol>
 
-        <DrawerFooter className="border-border/60 border-t">
+        <DrawerFooter className="border-border border-t px-5 py-4">
           <DrawerClose asChild>
             <Button
-              className="interactive-press w-full normal-case tracking-normal"
+              className="interactive-press w-full rounded-lg border-border font-medium text-xs normal-case tracking-normal"
               variant="outline"
             >
-              Close
+              Close reference
             </Button>
           </DrawerClose>
         </DrawerFooter>

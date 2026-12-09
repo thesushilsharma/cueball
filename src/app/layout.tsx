@@ -1,25 +1,11 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Noto_Sans, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 
-const playfairDisplayHeading = Playfair_Display({subsets:['latin'],variable:'--font-heading'});
-
-const notoSans = Noto_Sans({subsets:['latin'],variable:'--font-sans'});
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
-  title: "Cueball", 
-  description: "A high-performance billiards simulation built with Next.js, PixiJS, and WebAssembly. It separates rendering from simulation, using a WASM core for precise physics and a modern web stack for smooth, interactive gameplay.", 
+  title: "Cueball — Precision Billiards Physics",
+  description:
+    "Deterministic 120 Hz billiards physics engine built with Next.js, PixiJS, and WebAssembly.",
 };
 
 export default function RootLayout({
@@ -28,14 +14,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={cn("h-full", "antialiased", geistSans.variable, geistMono.variable, "font-sans", notoSans.variable, playfairDisplayHeading.variable)}
-    >
-      <body className="min-h-full flex flex-col">
-        <main>
-          {children}
-        </main>
+    <html lang="en" className={cn("h-full antialiased font-sans")}>
+      <body className="min-h-full bg-background text-foreground selection:bg-primary/15 selection:text-foreground">
+        {children}
       </body>
     </html>
   );
