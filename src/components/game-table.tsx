@@ -714,7 +714,7 @@ export function GameTable() {
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_18.5rem] lg:items-start">
       {/* Baize Table Surface */}
-      <div className="rounded-xl bg-[#1b100a] p-2.5 shadow-[0_18px_46px_-22px_rgba(15,20,25,0.45)] ring-1 ring-black/25 sm:p-3.5">
+      <div className="rounded-xl bg-table-frame p-2.5 shadow-[0_18px_46px_-22px_oklch(0.19_0.015_248_/_0.45)] ring-1 ring-black/25 sm:p-3.5">
         <div
           ref={hostRef}
           aria-label="Playable Cueball PixiJS 8-ball game table"
@@ -868,14 +868,14 @@ function BallBadge({ number }: { number: number }) {
     return (
       <span
         title={`Ball ${number} stripe`}
-        className="relative inline-flex size-6 items-center justify-center overflow-hidden rounded-full border border-border bg-white font-mono font-bold text-[10px] text-[#0f1419] shadow-2xs"
+        className="relative inline-flex size-6 items-center justify-center overflow-hidden rounded-full border border-border bg-card font-mono font-bold text-[10px] text-foreground shadow-2xs"
       >
         <span
           aria-hidden="true"
           className="absolute inset-x-0 h-3"
           style={{ backgroundColor: color }}
         />
-        <span className="relative z-10 grid size-3.5 place-items-center rounded-full bg-white text-[9px] leading-none">
+        <span className="relative z-10 grid size-3.5 place-items-center rounded-full bg-card text-[9px] leading-none">
           {number}
         </span>
       </span>
@@ -1312,6 +1312,57 @@ function getGameColors(): GameColors {
   };
 }
 
-function cssColorToPixi(value: string) {
-  return Number.parseInt(value.trim().replace("#", ""), 16);
+function cssColorToPixi(value: string): number {
+  const trimmed = value.trim();
+
+  if (trimmed.startsWith("#")) {
+    return Number.parseInt(trimmed.slice(1), 16);
+  }
+
+  const oklchMatch = trimmed.match(
+    /^oklch\(\s*([\d.]+)(%?)\s+([\d.]+)\s+([\d.]+)(?:deg)?(?:\s*\/\s*[\d.%]+)?\s*\)$/i,
+  );
+  if (oklchMatch) {
+    const rawL = Number.parseFloat(oklchMatch[1]);
+    const lightness = oklchMatch[2] === "%" ? rawL / 100 : rawL;
+    const chroma = Number.parseFloat(oklchMatch[3]);
+    const hueRad = (Number.parseFloat(oklchMatch[4]) * Math.PI) / 180;
+    const a = chroma * Math.cos(hueRad);
+    const b = chroma * Math.sin(hueRad);
+
+    const l_ = lightness + 0.3963377774 * a + 0.2158037573 * b;
+    const m_ = lightness - 0.1055613458 * a - 0.0638541728 * b;
+    const s_ = lightness - 0.0894841775 * a - 1.291485548 * b;
+
+    const l = l_ * l_ * l_;
+    const m = m_ * m_ * m_;
+    const s = s_ * s_ * s_;
+
+    const rLin = 4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s;
+    const gLin = -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s;
+    const bLin = -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s;
+
+    const toByte = (c: number) => {
+      const clamped = Math.min(Math.max(c, 0), 1);
+      const gamma =
+        clamped <= 0.0031308
+          ? 12.92 * clamped
+          : 1.055 * clamped ** (1 / 2.4) - 0.055;
+      return Math.round(Math.min(Math.max(gamma, 0), 1) * 255);
+    };
+
+    return (toByte(rLin) << 16) | (toByte(gLin) << 8) | toByte(bLin);
+  }
+
+  const rgbMatch = trimmed.match(
+    /^rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)/i,
+  );
+  if (rgbMatch) {
+    const r = Math.round(Number.parseFloat(rgbMatch[1])) & 255;
+    const g = Math.round(Number.parseFloat(rgbMatch[2])) & 255;
+    const b = Math.round(Number.parseFloat(rgbMatch[3])) & 255;
+    return (r << 16) | (g << 8) | b;
+  }
+
+  return 0x155c45;
 }

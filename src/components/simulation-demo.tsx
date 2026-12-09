@@ -457,7 +457,7 @@ export function SimulationDemo() {
       </div>
 
       {/* Tactile Table Viewport (true 3:2 aspect matching 780x520 physics) */}
-      <div className="bg-[#1b100a] p-2.5 sm:p-3.5">
+      <div className="bg-table-frame p-2.5 sm:p-3.5">
         <div className="overflow-hidden rounded-lg ring-1 ring-black/40">
           <canvas
             ref={canvasRef}

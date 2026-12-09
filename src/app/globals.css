@@ -39,6 +39,7 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+  --color-table-frame: var(--game-rail-dark);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -57,45 +58,45 @@
   --font-geist-mono:
     "Cascadia Mono", "SFMono-Regular", ui-monospace, Consolas, monospace;
   --radius: 0.5rem;
-  --background: #f5f5f2;
-  --foreground: #0f1419;
-  --card: #ffffff;
-  --card-foreground: #0f1419;
-  --popover: #ffffff;
-  --popover-foreground: #0f1419;
-  --primary: #2c5ef5;
-  --primary-foreground: #ffffff;
-  --secondary: #eceee9;
-  --secondary-foreground: #1c2430;
-  --muted: #eceee9;
-  --muted-foreground: #525d6b;
-  --accent: #e6e9e2;
-  --accent-foreground: #0f1419;
-  --destructive: #c93b3b;
-  --border: #dfe3da;
-  --input: #dfe3da;
-  --ring: #2c5ef5;
+  --background: oklch(0.968 0.004 106);
+  --foreground: oklch(0.19 0.015 248);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.19 0.015 248);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.19 0.015 248);
+  --primary: oklch(0.54 0.22 263);
+  --primary-foreground: oklch(0.985 0.004 255);
+  --secondary: oklch(0.945 0.007 110);
+  --secondary-foreground: oklch(0.24 0.015 248);
+  --muted: oklch(0.945 0.007 110);
+  --muted-foreground: oklch(0.47 0.02 250);
+  --accent: oklch(0.93 0.01 110);
+  --accent-foreground: oklch(0.19 0.015 248);
+  --destructive: oklch(0.577 0.21 25);
+  --border: oklch(0.91 0.008 110);
+  --input: oklch(0.91 0.008 110);
+  --ring: oklch(0.54 0.22 263);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: #f9f9f7;
-  --sidebar-foreground: #0f1419;
-  --sidebar-primary: #2c5ef5;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #eceee9;
-  --sidebar-accent-foreground: #0f1419;
-  --sidebar-border: #dfe3da;
-  --sidebar-ring: #2c5ef5;
-  --game-table-shadow: #0a0604;
-  --game-felt: #155c45;
-  --game-rail-dark: #28150c;
-  --game-rail-light: #6e3f1d;
-  --game-cushion: #0d4b37;
-  --game-guide: #ebd08c;
-  --game-pocket: #050505;
-  --game-pocket-rim: #120d0a;
+  --sidebar: oklch(0.98 0.003 106);
+  --sidebar-foreground: oklch(0.19 0.015 248);
+  --sidebar-primary: oklch(0.54 0.22 263);
+  --sidebar-primary-foreground: oklch(0.985 0.004 255);
+  --sidebar-accent: oklch(0.945 0.007 110);
+  --sidebar-accent-foreground: oklch(0.19 0.015 248);
+  --sidebar-border: oklch(0.91 0.008 110);
+  --sidebar-ring: oklch(0.54 0.22 263);
+  --game-table-shadow: oklch(0.13 0.018 42);
+  --game-felt: oklch(0.44 0.088 164);
+  --game-rail-dark: oklch(0.22 0.038 42);
+  --game-rail-light: oklch(0.40 0.072 48);
+  --game-cushion: oklch(0.38 0.078 164);
+  --game-guide: oklch(0.86 0.088 88);
+  --game-pocket: oklch(0.08 0 0);
+  --game-pocket-rim: oklch(0.16 0.014 42);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
@@ -223,9 +224,9 @@
     width: 16px;
     height: 16px;
     border-radius: 9999px;
-    background: #0f1419;
-    border: 2px solid #ffffff;
-    box-shadow: 0 1px 3px rgb(15 20 25 / 0.28);
+    background: var(--foreground);
+    border: 2px solid var(--card);
+    box-shadow: 0 1px 3px oklch(0.19 0.015 248 / 0.28);
     transition: transform 140ms var(--ease-out);
   }
 
@@ -234,16 +235,16 @@
   }
 
   .cue-range:focus-visible::-webkit-slider-thumb {
-    box-shadow: 0 0 0 3px rgb(44 94 245 / 0.25);
+    box-shadow: 0 0 0 3px oklch(0.54 0.22 263 / 0.25);
   }
 
   .cue-range::-moz-range-thumb {
     width: 16px;
     height: 16px;
     border-radius: 9999px;
-    background: #0f1419;
-    border: 2px solid #ffffff;
-    box-shadow: 0 1px 3px rgb(15 20 25 / 0.28);
+    background: var(--foreground);
+    border: 2px solid var(--card);
+    box-shadow: 0 1px 3px oklch(0.19 0.015 248 / 0.28);
     transition: transform 140ms var(--ease-out);
   }
 
